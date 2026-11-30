@@ -42,6 +42,7 @@
     },
     "single_file_review": true,
     "enable_feedback": false,
+    "use_modifier_to_send": true,
     "dock": "right",
     "favorite_models": [],
     "model_parameters": [],
