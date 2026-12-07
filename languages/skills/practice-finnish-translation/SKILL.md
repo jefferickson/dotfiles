@@ -1,5 +1,5 @@
 ---
-name: English–Finnish translation ladder
+name: practice-finnish-translation
 description: Run a five-round escalating translation drill from A1 to C1 for a Finnish learner, optionally focused on a grammar or vocabulary topic the user requests (e.g. the partitive object, the local cases, or the conditional). Presents the same underlying idea as an English sentence at increasing difficulty (A1, A2, B1, B2, C1), each round building on the previous one, and with each sentence gives a Finnish word bank (lemma, gloss, and the inflected form to use) because the learner is much earlier in Finnish than in Swedish. Grades each translation with concise, structured feedback (verdict, corrected version, visual diff, per-change explanations, language notes). Ends automatically with a wrap-up after the C1 round. Use when the user wants translation practice, translation drills, translation exercises, or Finnish practice sentences.
 ---
 

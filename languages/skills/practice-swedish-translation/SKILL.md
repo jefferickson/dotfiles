@@ -1,5 +1,5 @@
 ---
-name: English–Swedish translation ladder
+name: practice-swedish-translation
 description: Run a five-round escalating translation drill from A1 to C1 for a Swedish learner, optionally focused on a grammar or vocabulary topic the user requests (e.g. the pluperfect, or ska vs. kommer att). Presents the same underlying idea as an English sentence at increasing difficulty (A1, A2, B1, B2, C1), each round building on the previous one, and grades each translation with concise, structured feedback (verdict, corrected version, visual diff, per-change explanations, language notes). Ends automatically with a wrap-up after the C1 round. Use when the user wants translation practice, translation drills, translation exercises, or Swedish practice sentences.
 ---
 

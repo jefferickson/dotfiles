@@ -1,5 +1,5 @@
 ---
-name: Norwegian–Swedish translation ladder
+name: practice-norwegian-to-swedish-translation
 description: Run a five-round escalating translation drill from A1 to C1 for a Swedish learner who wants to read Norwegian. Presents the same underlying idea as a Norwegian (bokmål) sentence at increasing difficulty (A1, A2, B1, B2, C1), each round building on the previous one, with a short gloss of the Norwegian words a Swedish speaker is unlikely to recognize. Grades each Swedish translation with concise, structured feedback (verdict, corrected version, visual diff, per-change explanations, language notes). Ends automatically with a wrap-up after the C1 round. Use when the user wants Norwegian-to-Swedish translation practice, reading-Norwegian drills, or Swedish practice sentences sourced from Norwegian.
 ---
 
