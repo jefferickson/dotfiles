@@ -29,22 +29,33 @@ link-skills:
 	@for dir in languages/skills/*/; do \
 		name=$$(basename "$$dir"); \
 		dest="$(HOME)/.agents/skills/$$name"; \
+		target="$(CURDIR)/$$dir"; \
 		if [ -e "$$dest" ] && [ ! -L "$$dest" ]; then \
 			echo "skip $$name (real directory)"; \
 			continue; \
 		fi; \
-		ln -sfn "$(CURDIR)/$$dir" "$$dest"; \
+		if [ -L "$$dest" ] && [ "$$(readlink "$$dest")" = "$$target" ]; then \
+			echo "skip $$name (already linked)"; \
+			continue; \
+		fi; \
+		ln -sfn "$$target" "$$dest"; \
 		echo "linked $$name -> $$dest"; \
 	done
 
 link-configs:
 	@printf '%s\n' "$$CONFIG_LINKS" | while IFS='|' read -r src dest; do \
 		if [ -z "$$src" ]; then continue; fi; \
+		name=$$src; \
 		mkdir -p "$$(dirname "$$dest")"; \
+		target="$(CURDIR)/$$src"; \
 		if [ -e "$$dest" ] && [ ! -L "$$dest" ]; then \
 			echo "skip $$dest (real file)"; \
 			continue; \
 		fi; \
-		ln -sfn "$(CURDIR)/$$src" "$$dest" || exit 1; \
+		if [ -L "$$dest" ] && [ "$$(readlink "$$dest")" = "$$target" ]; then \
+			echo "skip $$name (already linked)"; \
+			continue; \
+		fi; \
+		ln -sfn "$$target" "$$dest" || exit 1; \
 		echo "linked $$src -> $$dest"; \
 	done
