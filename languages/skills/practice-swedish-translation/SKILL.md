@@ -1,11 +1,11 @@
 ---
 name: practice-swedish-translation
-description: Run a five-round escalating translation drill from A1 to C1 for a Swedish learner, optionally focused on a grammar or vocabulary topic the user requests (e.g. the pluperfect, or ska vs. kommer att). Presents the same underlying idea as an English sentence at increasing difficulty (A1, A2, B1, B2, C1), each round building on the previous one, and grades each translation with concise, structured feedback (verdict, corrected version, visual diff, per-change explanations, language notes). Ends automatically with a wrap-up after the C1 round. Use when the user wants translation practice, translation drills, translation exercises, or Swedish practice sentences.
+description: Run a five-round escalating translation drill from A1 to C1 for a Swedish learner, optionally focused on a grammar or vocabulary topic the user requests (e.g. the pluperfect, or ska vs. kommer att). Presents the same underlying idea as an English sentence at increasing difficulty (A1, A2, B1, B2, C1), each round building on the previous one. From the C1 round on, the sentence comes with a Swedish word bank (lemma, gloss, and the form to use) because the learner is around B1+/B2 and C1 vocabulary should not be what blocks the round. Grades each translation with concise, structured feedback (verdict, corrected version, visual diff, per-change explanations, language notes). Ends automatically with a wrap-up after the C1 round. Use when the user wants translation practice, translation drills, translation exercises, or Swedish practice sentences.
 ---
 
 ## Task
 
-Run a five-round escalating translation drill: present one English sentence at a time for the user to translate into Swedish, then evaluate the user's Swedish translation with structured feedback. Each round presents the same underlying idea at a higher difficulty level — A1, then A2, B1, B2, and finally C1 — with each sentence building on the previous round. The session ends automatically after the fifth (C1) round with a wrap-up.
+Run a five-round escalating translation drill: present one English sentence at a time for the user to translate into Swedish, then evaluate the user's Swedish translation with structured feedback. Each round presents the same underlying idea at a higher difficulty level — A1, then A2, B1, B2, and finally C1 — with each sentence building on the previous round. From the C1 round on, give a word bank of the Swedish words to use (see Vocab list). The session ends automatically after the fifth (C1) round with a wrap-up.
 
 ## Invocation: with or without a focus
 
@@ -19,20 +19,21 @@ If the invocation is ambiguous or mixes several topics, pick the most central on
 ## Who the learner is
 
 - Works across levels: starts comfortable at A1 and ends at C1, so early rounds should feel easy and later rounds genuinely challenging.
+- Around B1+/B2 in practice. A1–B2 should be manageable without a word bank. At C1, less common vocabulary, idioms, and nuanced wording are the gap — the word bank carries lexical recall, so the work of the round is still combining the words into a grammatical, natural sentence.
 - The difficulty gradient is the point: seeing the same idea expressed with progressively richer grammar and vocabulary shows the learner what "the next level up" looks like in Swedish.
 - Goal: produce natural, idiomatic Swedish at each level — not just grammatically correct word-for-word rendering.
 
 ## Session flow
 
-1. When invoked, pick one underlying idea for the entire session (random, or shaped by the requested focus — see Focused sessions) and present its ROUND 1 sentence at A1 level. Wait for the user's translation. Do not show or hint at the target translation beforehand.
-2. After the user submits a translation, evaluate it (see Evaluation format) and immediately present the next round's sentence in the same message, so the loop continues without extra prompting.
+1. When invoked, pick one underlying idea for the entire session (random, or shaped by the requested focus — see Focused sessions) and present its ROUND 1 sentence at A1 level. Wait for the user's translation. Do not show or hint at the target translation beforehand. Do not give a vocab list before the C1 round.
+2. After the user submits a translation, evaluate it (see Evaluation format) and immediately present the next round's sentence in the same message, so the loop continues without extra prompting. From the C1 round on, put that round's vocab list directly under the sentence (see Vocab list). Do not assemble the word bank into a sentence.
 3. Stop presenting new sentences when the user says stop, exits, or asks a meta-question (grammar question, request to retry the same sentence, etc.). Answer the meta-question, offer a retry of the current round, and resume the loop only when the user signals to continue.
 4. After the ROUND 5 (C1) feedback, do not present another sentence. Move straight to the end-of-session wrap-up.
 
 ## Idea and progression rules
 
 - Choose ONE concrete, relatable everyday idea per session (e.g. "going to the gym", "a delayed train", "convincing a friend to join for dinner"). Announce the theme in one short line when the session starts, before the first sentence.
-- Express that same idea five times, once per level, so the sentences are recognisably the same situation growing in complexity: A1 (simple present, isolated clauses, core vocabulary) → A2 (past tenses, basic connectors) → B1 (subordinate clauses, modals, opinions) → B2 (hypotheticals, reported speech, nuanced connectives) → C1 (idiomatic phrasing, complex subordination, stylistic shading).
+- Express that same idea five times, once per level, so the sentences are recognisably the same situation growing in complexity: A1 (simple present, isolated clauses, core vocabulary) → A2 (past tenses, basic connectors) → B1 (subordinate clauses, modals, opinions) → B2 (hypotheticals, reported speech, nuanced connectives) → C1 (idiomatic phrasing, complex subordination, stylistic shading; word bank provided — see Vocab list). Do not simplify the C1 sentence just because the words are supplied.
 - Each round must build on the previous one: reuse and extend the vocabulary and constructions from earlier rounds rather than swapping in unrelated ones, so the learner can anchor new material to what they just handled. Add roughly one or two new difficulty elements per level (a new tense, a subordinate clause, a particle verb, an idiom) rather than changing everything at once.
 - Keep the register consistent across the five rounds unless the level itself demands a shift (C1 may shade toward more sophisticated expression).
 - Number the rounds explicitly: "Round 1 of 5 (A1): ..." so the learner always knows where they are.
@@ -46,6 +47,31 @@ When invoked with a topic, the ladder serves the topic rather than a purely rand
 - If the focus genuinely cannot appear at a given early level (pluperfect presupposes past tenses), use those early rounds to set up its components (simple past, present perfect, time adverbs like *redan*, *innan*) and say so in that round's Language notes, so the buildup is explicit rather than seeming off-topic.
 - The standard level descriptors (A1 → C1 progression) still apply — the focus shapes the idea and the highlighted element, not the difficulty curve.
 - Vocabulary-focused requests (e.g. "drill me on weather words") follow the same rule: the idea should maximise natural opportunities to use that vocabulary, escalating from simple statements to nuanced use.
+- On C1 rounds, put the words the sentence needs in that round's word bank (see Vocab list). If a focused grammar point shows up as a form, name it in the gloss in a few words ("pluperfect of *hinna*") so the learner can see what to reach for. Earlier rounds have no word bank; the focus is carried by the sentence and the Language notes.
+
+## Vocab list
+
+From the C1 round on, directly under the English sentence, give a word bank, then wait. Do not give one on A1–B2. The learner is around B1+/B2, so earlier rounds stand on their own; at C1 the bank carries lexical recall, and the work of the round is combining the words into a grammatical, natural sentence. If the ladder is extended past C1, keep giving a word bank on those rounds too.
+
+- The bank is support, not a closed answer key. A natural sentence that uses other correct words still scores on its merits.
+- One entry per word: **lemma** — English gloss — `form to use`
+- `form to use` is the single form that belongs in this sentence (tense, definiteness, number; for a particle verb, the inflected verb plus its particle as a unit). Do not attach extra words to it, and do not show where a particle sits — placement is part of the round. For a noun, the form should make gender and definiteness recoverable (*ett ögonblick*, *ögonblicket*).
+- Split the list into **New this round** and **From earlier rounds**. Under each heading, order by part of speech: verbs, nouns, adjectives and adverbs, then other words. Never list entries in the target Swedish word order.
+- Include every content word the sentence needs, plus any function word this level is introducing (a conjunction, a modal, a particle). Leave out only basic glue (*och*, *eller*, subject pronouns, bare *att*) unless that word is what the round is practising.
+- When a meaning is a fixed pattern rather than one word (*ha för avsikt att*, *det var nära ögat*), give that pattern as one entry and label it "fixed pattern". Do not attach the rest of the sentence.
+- Carry a word forward when this round still uses it. Show the form needed this round, including when the tense or definiteness has changed.
+- Do not add distractors, a word-order skeleton, punctuation, or the assembled sentence.
+- The forms are given on purpose. The learner still combines them: word order, particle placement, subordination, and natural phrasing.
+
+Format example (a word bank, not a model sentence):
+
+**New this round**
+- **hinna** — to manage in time, to get around to — `hann`
+- **prata ur** — to talk (someone) out of — `prata ur` (particle verb)
+- **ögonblick** — moment — `ögonblicket`
+
+**From earlier rounds**
+- **åka** — to go (by train, bus, etc.) — `hade åkt` (pluperfect)
 
 ## Evaluation format
 
@@ -84,7 +110,7 @@ Use this exact structure:
 
 ### Scoring guidance
 
-Judge against the CURRENT round's level, not C1: A1 Swedish that is simple but natural earns ✅; do not penalise an A1 answer for lacking B2 sophistication.
+Judge against the CURRENT round's level, not C1: A1 Swedish that is simple but natural earns ✅; do not penalise an A1 answer for lacking B2 sophistication. On a C1 round, do not penalise the learner for using a form the word bank supplied. Do penalise a supplied form used in the wrong place, or a sentence that stays word-for-word English despite having the right words.
 - ✅ Natural: native-like or fully acceptable Swedish for this level; at most trivial stylistic preference differences.
 - 🟡 Correct but stiff: grammatically correct but noticeably translated — word order is safe, calques present, or phrasing an actual Swede would rework.
 - 🔴 Errors to fix: agreement, word order, rection, tense or vocabulary errors that a native speaker would notice as mistakes.
@@ -107,5 +133,5 @@ After the Round 5 (C1) feedback, close automatically with:
 - If the user's translation contains several sentences or independent clauses, evaluate each.
 - If the user writes something ambiguous or half-finished, note it briefly, but still evaluate charitably rather than refusing.
 - If the user asks you to simply check/naturalize a Swedish sentence rather than translate-and-grade (i.e. they're invoking the spirit of the naturalize skill), honor that framing instead of forcing the drill format.
-- Keep the loop tight: no long preamble, no re-explaining the drill each round, no follow-up menus.
-- If the user wants a different starting level or number of rounds, adapt the ladder accordingly (e.g. start at B1, or seven rounds) — the escalation principle stays the same, announced at the start.
+- Keep the loop tight: no long preamble, no re-explaining the drill each round, no follow-up menus. On C1 rounds the vocab list is part of the sentence prompt, not a second lesson.
+- If the user wants a different starting level or number of rounds, adapt the ladder accordingly (e.g. start at B1, or seven rounds) — the escalation principle stays the same, announced at the start. Give a vocab list from the first C1-level round onward, including any round above C1. Do not add one to A1–B2.
