@@ -1,4 +1,9 @@
 {
+  "format_on_save": "modifications",
+  "which_key": {
+    "enabled": true
+  },
+  "diff_view_style": "unified",
   "terminal": {
     "button": false
   },
@@ -166,7 +171,7 @@
     }
   },
   "git_panel": {
-    "button": false,
+    "button": true,
     "dock": "left"
   },
   "disable_ai": false,
@@ -322,6 +327,9 @@
     "diagnostics": "all"
   },
   "git": {
+    "auto_fetch": {
+      "enabled": false
+    },
     "diff_base": "default_branch",
     "git_gutter": "tracked_files",
     "inline_blame": {
