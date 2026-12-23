@@ -97,6 +97,9 @@
     "experimentalWindowAnimations" : {
       "bool" : false
     },
+    "fitBesideSnappedWindows" : {
+      "bool" : false
+    },
     "footprintAlpha" : {
       "double" : 0.30000001192092896
     },
@@ -107,7 +110,7 @@
       "bool" : false
     },
     "footprintBorderWidth" : {
-      "float" : 2
+      "double" : 2
     },
     "footprintColor" : {
 
@@ -154,6 +157,21 @@
     "launchOnLogin" : {
       "bool" : true
     },
+    "layoutHelper" : {
+      "int" : 0
+    },
+    "layoutHelperCloseButton" : {
+      "bool" : true
+    },
+    "layoutHelperDenseGrids" : {
+      "bool" : false
+    },
+    "layoutHelperKeyboard" : {
+      "bool" : false
+    },
+    "layoutHelperUrl" : {
+      "bool" : false
+    },
     "minimumWindowHeight" : {
       "double" : 0
     },
@@ -197,6 +215,9 @@
       "bool" : false
     },
     "repeatedMaximizeRestoresPrevious" : {
+      "bool" : false
+    },
+    "reserveStageSpaceWhenEmpty" : {
       "bool" : false
     },
     "resizeOnDirectionalMove" : {
@@ -271,6 +292,9 @@
     "specifiedWidth" : {
       "float" : 1680
     },
+    "stackAllSkipConfirmation" : {
+      "bool" : false
+    },
     "stackBadge" : {
       "int" : 0
     },
@@ -321,6 +345,9 @@
     },
     "unsnapRestore" : {
       "int" : 2
+    },
+    "unsnapRestoreFromSizeChange" : {
+      "int" : 0
     },
     "verticalSixthsCycleTwelfths" : {
       "int" : 0
@@ -477,5 +504,5 @@
       "modifierFlags" : 1310720
     }
   },
-  "version" : "112"
+  "version" : "114"
 }
